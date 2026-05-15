@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "214497848603",
+    "project_id": "med-reminder-aa4e8",
+    "storage_bucket": "med-reminder-aa4e8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:214497848603:android:a2b04bae8fd2a5435a77be",
+        "android_client_info": {
+          "package_name": "com.example.med_reminder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2QH80ujEXWOtPsG29W3elywcvJ44rwmU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
