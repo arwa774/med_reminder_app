@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   # State Management
   flutter_riverpod: ^2.5.1
@@ -41,7 +43,8 @@ dependencies:
   iconsax: ^0.0.8
   uuid: ^4.3.3
   shared_preferences: ^2.2.3
-
+  google_sign_in: ^6.2.1
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:
@@ -54,3 +57,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true

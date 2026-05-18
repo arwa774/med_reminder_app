@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'auth_provider.dart';
-
+import 'package:go_router/go_router.dart';
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
@@ -28,7 +28,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final user = ref.watch(authStateProvider).valueOrNull;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mon Profil')),
+      appBar: AppBar(title: const Text('Mon Profil'),
+      leading: IconButton(
+    icon: const Icon(Icons.arrow_back),
+    onPressed: () => context.go('/medications'),
+  ),),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(

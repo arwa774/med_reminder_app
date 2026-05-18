@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth_provider.g.dart';
@@ -33,11 +34,27 @@ class AuthNotifier extends _$AuthNotifier {
     });
   }
 
+  Future<void> loginWithGoogle() async {
+    state = const AsyncValue.loading();
+    state = await AsyncValue.guard(() async {
+      final GoogleSignInAccount? googleUser =
+          await GoogleSignIn().signIn();
+      if (googleUser == null) throw Exception('Connexion annulée');
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+      await FirebaseAuth.instance.signInWithCredential(credential);
+    });
+  }
+
   Future<void> logout() async {
+    await GoogleSignIn().signOut();
     await FirebaseAuth.instance.signOut();
   }
 
-  // JWT Token — obligatoire pour le barème
   Future<String?> getJwtToken() async {
     return await FirebaseAuth.instance.currentUser?.getIdToken();
   }

@@ -6,6 +6,7 @@ import '../../../features/reminders/data/reminder_service.dart';
 import '../../interactions/presentation/interaction_screen.dart';
 import 'medication_provider.dart';
 import 'add_medication_screen.dart';
+import 'package:med_reminder/main.dart';
 
 class MedicationListScreen extends ConsumerStatefulWidget {
   const MedicationListScreen({super.key});
@@ -33,11 +34,26 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
   @override
   Widget build(BuildContext context) {
     final medicationsAsync = ref.watch(medicationNotifierProvider);
+    final locale = ref.watch(languageProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mes Médicaments'),
         actions: [
+          // Bouton langue FR/EN
+          IconButton(
+            icon: Text(
+              locale.languageCode == 'fr' ? '🇫🇷' : '🇬🇧',
+              style: const TextStyle(fontSize: 20),
+            ),
+            tooltip: 'Changer la langue',
+            onPressed: () {
+              ref.read(languageProvider.notifier).state =
+                  locale.languageCode == 'fr'
+                      ? const Locale('en')
+                      : const Locale('fr');
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.person_outlined),
             tooltip: 'Profil & JWT',
@@ -91,7 +107,10 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
         ),
         backgroundColor: const Color(0xFF4CAF82),
         icon: const Icon(Icons.add, color: Colors.white),
-        label: const Text('Ajouter', style: TextStyle(color: Colors.white)),
+        label: Text(
+          locale.languageCode == 'fr' ? 'Ajouter' : 'Add',
+          style: const TextStyle(color: Colors.white),
+        ),
       ),
       body: medicationsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -106,12 +125,16 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
                       size: 80, color: Colors.grey[300]),
                   const SizedBox(height: 16),
                   Text(
-                    'Aucun médicament ajouté',
+                    locale.languageCode == 'fr'
+                        ? 'Aucun médicament ajouté'
+                        : 'No medications added',
                     style: TextStyle(fontSize: 16, color: Colors.grey[500]),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Appuyez sur + pour commencer',
+                    locale.languageCode == 'fr'
+                        ? 'Appuyez sur + pour commencer'
+                        : 'Press + to get started',
                     style: TextStyle(fontSize: 13, color: Colors.grey[400]),
                   ),
                 ],
@@ -188,8 +211,12 @@ class _MedicationListScreenState extends ConsumerState<MedicationListScreen> {
                             .deleteMedication(med.id);
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Médicament supprimé'),
+                            SnackBar(
+                              content: Text(
+                                locale.languageCode == 'fr'
+                                    ? 'Médicament supprimé'
+                                    : 'Medication deleted',
+                              ),
                               backgroundColor: Colors.red,
                             ),
                           );

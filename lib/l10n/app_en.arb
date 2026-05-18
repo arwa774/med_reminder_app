@@ -1,0 +1,14 @@
+{
+  "@@locale": "en",
+  "appTitle": "MedReminder",
+  "medications": "My Medications",
+  "addMedication": "Add",
+  "dashboard": "Dashboard",
+  "interactions": "Interactions",
+  "logout": "Logout",
+  "noMedications": "No medications added",
+  "medicationAdded": "Medication added successfully!",
+  "medicationDeleted": "Medication deleted",
+  "checkInteractions": "Check interactions",
+  "profile": "My Profile"
+}

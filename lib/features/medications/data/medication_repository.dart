@@ -28,6 +28,7 @@ class MedicationRepository {
     if (localMeds.isNotEmpty) {
       // Sync en arrière-plan
       _syncFromCloud(userId);
+    
       return localMeds.where((m) => m.userId == userId).toList();
     }
 

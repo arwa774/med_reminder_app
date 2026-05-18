@@ -1,0 +1,14 @@
+{
+  "@@locale": "fr",
+  "appTitle": "MedReminder",
+  "medications": "Mes Médicaments",
+  "addMedication": "Ajouter",
+  "dashboard": "Dashboard",
+  "interactions": "Interactions",
+  "logout": "Déconnexion",
+  "noMedications": "Aucun médicament ajouté",
+  "medicationAdded": "Médicament ajouté avec succès !",
+  "medicationDeleted": "Médicament supprimé",
+  "checkInteractions": "Vérifier interactions",
+  "profile": "Mon Profil"
+}
